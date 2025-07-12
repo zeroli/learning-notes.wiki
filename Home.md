@@ -1,1 +1,1 @@
-This is first wiki page for test
+This is HOME page for all notes
