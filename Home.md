@@ -1,1 +1,1 @@
-This is HOME page for all notes
+This is HOME directory page for all notes
