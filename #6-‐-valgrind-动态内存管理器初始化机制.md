@@ -16,20 +16,22 @@ client_inited - 用于客户端 arena
 3. Arena 架构
 系统维护多个独立的内存区域（arena），每个用于不同目的：
 
-VG_AR_CORE: Valgrind 核心使用，4MB 超块大小
-VG_AR_CLIENT: 客户端程序使用，4MB 超块大小
-VG_AR_DINFO: 调试信息，1MB 超块大小
-VG_AR_DEMANGLE: 符号解码，64KB 超块大小
-VG_AR_TTAUX: 翻译表辅助，64KB 超块大小
+- VG_AR_CORE: Valgrind 核心使用，4MB 超块大小
+- VG_AR_CLIENT: 客户端程序使用，4MB 超块大小
+- VG_AR_DINFO: 调试信息，1MB 超块大小
+- VG_AR_DEMANGLE: 符号解码，64KB 超块大小
+- VG_AR_TTAUX: 翻译表辅助，64KB 超块大小
 4. 初始化内容
 每个 arena 初始化时设置：
 
-红区大小（redzone）- 用于溢出检测
-最小超块大小
-空闲列表（112 个大小级别的链表）
-统计计数器
-超块数组
+- 红区大小（redzone）- 用于溢出检测
+- 最小超块大小
+- 空闲列表（112 个大小级别的链表）
+- 统计计数器
+- 超块数组
+
 关键特性
+
 分离初始化：客户端 arena 和非客户端 arena 分别初始化，这样工具可以在客户端分配前设置自定义红区大小。
 
 内存来源：所有分配最终通过地址空间管理器（aspacemgr）使用 mmap 获取匿名内存，完全避免使用 brk/sbrk。
