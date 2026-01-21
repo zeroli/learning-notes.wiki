@@ -5,6 +5,7 @@
 ### **完整执行流程详解**
 
 #### **Stage 0: 初始化状态 (约600-630行)**
+VEX/priv/host_generic_reg_alloc3.c
 ```c
 // 初始化所有虚拟寄存器为Unallocated状态
 for (UInt v_idx = 0; v_idx < n_vregs; v_idx++) {
